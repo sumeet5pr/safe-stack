@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TRATA – Fraud Protection System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d1b2e;--navy-mid:#132238;--navy-light:#1a2f4a;--navy-surface:#1f3655;
+  --gold:#c9a84c;--gold-light:#e8c97a;--gold-pale:#f5e8c0;
+  --cream:#f0e6d3;--red-soft:#e05555;--green-soft:#4caf82;--blue-soft:#5b9bd5;
+  --text-dim:#7a92a8;--text-mid:#adc0d4;--text-bright:#dce8f5;
+  --border-subtle:rgba(201,168,76,0.15);--border-mid:rgba(201,168,76,0.3);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--text-bright);min-height:100vh;}
+
+nav{background:var(--navy-mid);border-bottom:1px solid var(--border-mid);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:32px;height:32px;border:1.5px solid var(--gold);border-radius:4px;display:flex;align-items:center;justify-content:center;}
+.logo-name{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold-light);letter-spacing:4px;font-weight:700;}
+.logo-sub{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:2px;}
+.nav-links{display:flex;gap:2px;}
+.nav-link{padding:7px 16px;font-size:13px;color:var(--text-dim);cursor:pointer;border-radius:3px;transition:all 0.2s;border:none;background:none;font-family:'DM Sans',sans-serif;letter-spacing:0.5px;}
+.nav-link:hover{color:var(--text-bright);background:rgba(255,255,255,0.05);}
+.nav-link.active{color:var(--gold-light);background:rgba(201,168,76,0.1);border:1px solid var(--border-mid);}
+
+main{padding:32px;max-width:1200px;margin:0 auto;}
+
+.page-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;}
+.page-title{font-family:'Playfair Display',serif;font-size:28px;color:var(--text-bright);font-weight:600;line-height:1.2;}
+.page-title span{color:var(--gold-light);}
+.page-sub{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-dim);margin-top:5px;letter-spacing:1px;}
+.status-group{display:flex;gap:10px;align-items:center;}
+.status-pill{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;border:1px solid var(--border-subtle);background:var(--navy-mid);}
+.status-dot{width:6px;height:6px;border-radius:50%;}
+.status-text{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;}
+.pulse{animation:pulseAnim 2s infinite;}
+@keyframes pulseAnim{0%,100%{opacity:1}50%{opacity:0.4}}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+.stat-card{background:var(--navy-mid);border:1px solid var(--border-subtle);border-radius:8px;padding:20px;position:relative;overflow:hidden;transition:border-color 0.3s;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.4;}
+.stat-card:hover{border-color:var(--border-mid);}
+.stat-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;margin-bottom:10px;}
+.stat-value{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;line-height:1;}
+.stat-sub{font-size:11px;color:var(--text-dim);margin-top:5px;}
+
+.main-grid{display:grid;grid-template-columns:320px 1fr;gap:20px;}
+
+.panel{background:var(--navy-mid);border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden;transition:border-color 0.3s;}
+.panel-header{padding:16px 20px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:8px;}
+.panel-header-dot{width:3px;height:16px;border-radius:2px;background:var(--gold);}
+.panel-title{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2.5px;color:var(--text-mid);text-transform:uppercase;}
+.panel-body{padding:20px;}
+
+.sim-btn{width:100%;display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:6px;border:1px solid;cursor:pointer;transition:all 0.25s;font-family:'DM Sans',sans-serif;margin-bottom:10px;background:transparent;text-align:left;}
+.sim-btn:hover{transform:translateX(3px);}
+.sim-btn-title{font-size:13px;font-weight:500;color:var(--text-bright);}
+.sim-btn-sub{font-size:11px;margin-top:1px;}
+.btn-red{border-color:rgba(224,85,85,0.25);background:rgba(224,85,85,0.05);}
+.btn-red:hover{border-color:rgba(224,85,85,0.5);background:rgba(224,85,85,0.1);}
+.btn-red .sim-icon{color:#e05555;}.btn-red .sim-btn-sub{color:#e05555;opacity:0.7;}
+.btn-amber{border-color:rgba(201,168,76,0.25);background:rgba(201,168,76,0.05);}
+.btn-amber:hover{border-color:rgba(201,168,76,0.5);background:rgba(201,168,76,0.1);}
+.btn-amber .sim-icon{color:var(--gold);}.btn-amber .sim-btn-sub{color:var(--gold);opacity:0.7;}
+.btn-blue{border-color:rgba(91,155,213,0.25);background:rgba(91,155,213,0.05);}
+.btn-blue:hover{border-color:rgba(91,155,213,0.5);background:rgba(91,155,213,0.1);}
+.btn-blue .sim-icon{color:#5b9bd5;}.btn-blue .sim-btn-sub{color:#5b9bd5;opacity:0.7;}
+.btn-green{border-color:rgba(76,175,130,0.25);background:rgba(76,175,130,0.05);}
+.btn-green:hover{border-color:rgba(76,175,130,0.5);background:rgba(76,175,130,0.1);}
+.btn-green .sim-icon{color:#4caf82;}.btn-green .sim-btn-sub{color:#4caf82;opacity:0.7;}
+.sim-icon{font-size:14px;width:20px;flex-shrink:0;}
+
+.signal-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-subtle);}
+.signal-row:last-child{border-bottom:none;}
+.signal-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-dim);}
+.signal-badge{font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;transition:all 0.3s;}
+.badge-off{background:rgba(255,255,255,0.04);color:var(--text-dim);border:1px solid var(--border-subtle);}
+.badge-on{background:rgba(224,85,85,0.15);color:#e07777;border:1px solid rgba(224,85,85,0.3);}
+.signal-total{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;}
+
+.alert-panel{display:flex;flex-direction:column;gap:16px;}
+.alert-box{background:var(--navy-mid);border:1px solid var(--border-subtle);border-radius:8px;padding:40px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:280px;transition:all 0.5s;text-align:center;}
+.alert-box.state-danger{border-color:rgba(224,85,85,0.4);background:rgba(224,85,85,0.04);}
+.alert-box.state-warning{border-color:rgba(201,168,76,0.4);background:rgba(201,168,76,0.04);}
+
+.idle-crest{width:64px;height:64px;border:1.5px solid rgba(76,175,130,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.idle-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--green-soft);letter-spacing:1px;}
+.idle-sub{font-size:12px;color:var(--text-dim);font-family:'DM Mono',monospace;margin-top:6px;letter-spacing:1px;}
+
+.alert-content{width:100%;}
+.alert-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;padding:5px 14px;border-radius:3px;margin-bottom:14px;transition:all 0.3s;}
+.badge-high{background:rgba(224,85,85,0.15);color:#e07777;border:1px solid rgba(224,85,85,0.3);}
+.badge-med{background:rgba(201,168,76,0.15);color:var(--gold-light);border:1px solid rgba(201,168,76,0.3);}
+.badge-low{background:rgba(91,155,213,0.15);color:#5b9bd5;border:1px solid rgba(91,155,213,0.3);}
+.alert-score-display{font-family:'Playfair Display',serif;font-size:56px;font-weight:700;line-height:1;margin-bottom:6px;transition:color 0.5s;}
+.score-high{color:#e05555;}
+.score-med{color:var(--gold-light);}
+.score-low{color:#5b9bd5;}
+.alert-score-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--text-dim);margin-bottom:16px;}
+.alert-msg{font-family:'Playfair Display',serif;font-size:20px;color:var(--text-bright);margin-bottom:6px;}
+.alert-submsg{font-size:12px;color:var(--text-dim);margin-bottom:12px;}
+.hindi-box{background:rgba(201,168,76,0.08);border:1px solid var(--border-mid);border-radius:5px;padding:10px 18px;display:inline-block;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--gold-pale);margin-bottom:20px;}
+.action-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.action-btn{padding:10px 22px;border-radius:5px;border:1px solid;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all 0.2s;}
+.action-btn:hover{transform:translateY(-1px);}
+.btn-safe-act{border-color:rgba(76,175,130,0.4);color:#4caf82;background:rgba(76,175,130,0.07);}
+.btn-safe-act:hover{background:rgba(76,175,130,0.15);}
+.btn-danger-act{border-color:rgba(224,85,85,0.4);color:#e05555;background:rgba(224,85,85,0.07);}
+.btn-danger-act:hover{background:rgba(224,85,85,0.15);}
+
+.divider-line{width:40px;height:1px;background:var(--border-mid);margin:12px auto;}
+
+.log-box{background:var(--navy-mid);border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden;}
+.log-list{padding:0 20px;max-height:180px;overflow-y:auto;}
+.log-list::-webkit-scrollbar{width:4px;}
+.log-list::-webkit-scrollbar-track{background:transparent;}
+.log-list::-webkit-scrollbar-thumb{background:var(--border-mid);border-radius:2px;}
+.log-entry{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border-subtle);font-family:'DM Mono',monospace;font-size:11px;align-items:baseline;}
+.log-entry:last-child{border-bottom:none;}
+.log-time{color:var(--text-dim);flex-shrink:0;}
+.log-msg{color:var(--text-mid);}
+.log-msg.danger{color:#e07777;}
+.log-msg.warning{color:var(--gold-light);}
+.log-msg.success{color:#4caf82;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp 0.4s ease forwards;}
+
+.overlay-modal{display:none;position:fixed;inset:0;z-index:999;align-items:center;justify-content:center;background:rgba(8,14,24,0.88);}
+.overlay-modal.active{display:flex;}
+.overlay-card{background:var(--navy-mid);border:1px solid rgba(224,85,85,0.3);border-radius:12px;padding:44px 48px;text-align:center;max-width:480px;width:90%;}
+.overlay-icon{font-size:36px;margin-bottom:16px;}
+.overlay-title{font-family:'Playfair Display',serif;font-size:32px;color:#e05555;margin-bottom:8px;}
+.overlay-msg{font-size:15px;color:var(--text-mid);margin-bottom:6px;}
+.overlay-hindi{font-size:13px;color:var(--gold-pale);margin-bottom:20px;}
+.overlay-score-big{font-family:'Playfair Display',serif;font-size:52px;color:#e05555;line-height:1;margin-bottom:4px;}
+.overlay-score-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:2px;margin-bottom:28px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M9 1L2 4.5v5.5c0 4 2.9 7.7 7 8.7 4.1-1 7-4.7 7-8.7V4.5L9 1z" stroke="#c9a84c" stroke-width="1.2" fill="none"/>
+        <path d="M6 9.5l2 2 4-4" stroke="#c9a84c" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-name">TRATA</div>
+      <div class="logo-sub">Fraud Protection System</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link">Home</button>
+    <button class="nav-link active">Dashboard</button>
+    <button class="nav-link">About</button>
+  </div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div>
+      <div class="page-title">Threat <span>Monitor</span></div>
+      <div class="page-sub">Real-time fraud detection · Active session</div>
+    </div>
+    <div class="status-group">
+      <div class="status-pill">
+        <div class="status-dot" style="background:#4caf82;"></div>
+        <span class="status-text" style="color:#4caf82;">System Online</span>
+      </div>
+      <div class="status-pill">
+        <div class="status-dot pulse" style="background:#5b9bd5;"></div>
+        <span class="status-text" style="color:#5b9bd5;">Monitoring</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Threats Blocked</div>
+      <div class="stat-value" style="color:#4caf82;" id="stat-blocked">0</div>
+      <div class="stat-sub">This session</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Risk Score</div>
+      <div class="stat-value" style="color:#e05555;" id="stat-score">—</div>
+      <div class="stat-sub">Current</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Amount Saved</div>
+      <div class="stat-value" style="color:#5b9bd5;" id="stat-saved">₹ 0</div>
+      <div class="stat-sub">Estimated</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Alert Level</div>
+      <div class="stat-value" style="color:var(--gold-light);font-size:22px;margin-top:4px;" id="stat-level">Idle</div>
+      <div class="stat-sub">Status</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div>
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-header">
+          <div class="panel-header-dot"></div>
+          <span class="panel-title">Simulation Panel</span>
+        </div>
+        <div class="panel-body" style="padding-bottom:10px;">
+          <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:1px;margin-bottom:16px;">Trigger real-world fraud scenarios</p>
+          <button onclick="triggerScenario('call')" class="sim-btn btn-red">
+            <span class="sim-icon">☎</span>
+            <div><div class="sim-btn-title">Unknown Call</div><div class="sim-btn-sub">Bank impersonation attempt</div></div>
+          </button>
+          <button onclick="triggerScenario('otp')" class="sim-btn btn-amber">
+            <span class="sim-icon">⬡</span>
+            <div><div class="sim-btn-title">OTP Scenario</div><div class="sim-btn-sub">OTP sharing attempt</div></div>
+          </button>
+          <button onclick="triggerScenario('link')" class="sim-btn btn-blue">
+            <span class="sim-icon">⬡</span>
+            <div><div class="sim-btn-title">Suspicious Link</div><div class="sim-btn-sub">Phishing URL intercept</div></div>
+          </button>
+          <button onclick="resetSystem()" class="sim-btn btn-green">
+            <span class="sim-icon">↺</span>
+            <div><div class="sim-btn-title">Reset System</div><div class="sim-btn-sub">Clear all alerts</div></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-header-dot" style="background:#5b9bd5;"></div>
+          <span class="panel-title">Risk Signals</span>
+        </div>
+        <div class="panel-body">
+          <div class="signal-row">
+            <span class="signal-label">Unknown number</span>
+            <span class="signal-badge badge-off" id="sig-unknown">+0</span>
+          </div>
+          <div class="signal-row">
+            <span class="signal-label">OTP request</span>
+            <span class="signal-badge badge-off" id="sig-otp">+0</span>
+          </div>
+          <div class="signal-row">
+            <span class="signal-label">Suspicious link</span>
+            <span class="signal-badge badge-off" id="sig-link">+0</span>
+          </div>
+          <div class="signal-row" style="margin-top:4px;padding-top:12px;border-top:1px solid var(--border-mid);border-bottom:none;">
+            <span class="signal-label" style="color:var(--text-mid);">Total score</span>
+            <span class="signal-total" id="sig-total">0 / 100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-panel">
+      <div class="alert-box" id="alert-box">
+        <div id="alert-idle">
+          <div class="idle-crest">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M14 2L3 7v8c0 6.2 4.5 12 11 13.5C20.5 27 25 21.2 25 15V7L14 2z" stroke="#4caf82" stroke-width="1.2" fill="none" opacity="0.7"/>
+              <path d="M9 14l3.5 3.5L19 10" stroke="#4caf82" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="idle-title">System Protected</div>
+          <div class="idle-sub">No threats detected · Monitoring active</div>
+        </div>
+
+        <div id="alert-active" style="display:none;width:100%;" class="alert-content">
+          <div class="alert-badge badge-high" id="alert-level-badge">HIGH RISK</div>
+          <div class="alert-score-display score-high" id="alert-score-display">85</div>
+          <div class="alert-score-label">Risk Score / 100</div>
+          <div class="divider-line"></div>
+          <div class="alert-msg" id="alert-msg">Do not share your OTP</div>
+          <div class="alert-submsg" id="alert-submsg">Bank officials never ask for OTP over the phone</div>
+          <div class="hindi-box" id="hindi-box">रुको! OTP कभी शेयर मत करो।</div>
+          <div class="action-row">
+            <button onclick="markSafe()" class="action-btn btn-safe-act">✓ Safe — Mujhe Pata Hai</button>
+            <button onclick="markDanger()" class="action-btn btn-danger-act">✕ Danger — Cancel Karo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="log-box">
+        <div class="panel-header" style="background:var(--navy-mid);">
+          <div class="panel-header-dot" style="background:var(--gold);"></div>
+          <span class="panel-title">Activity Log</span>
+        </div>
+        <div class="log-list" id="log-list">
+          <div class="log-entry">
+            <span class="log-time">--:--:--</span>
+            <span class="log-msg success">System initialized. Monitoring active.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="overlay-modal" id="overlay-modal">
+  <div class="overlay-card">
+    <div class="overlay-icon">⚠</div>
+    <div class="overlay-title">Fraud Alert</div>
+    <div class="overlay-msg" id="overlay-msg">Do NOT share your OTP!</div>
+    <div class="overlay-hindi">Bank kabhi OTP nahi maangta</div>
+    <div class="overlay-score-big" id="overlay-score">85</div>
+    <div class="overlay-score-label">/ 100 Risk</div>
+    <div class="action-row">
+      <button onclick="dismissOverlay(true)" class="action-btn btn-safe-act">✓ Mujhe Pata Hai</button>
+      <button onclick="dismissOverlay(false)" class="action-btn btn-danger-act">✕ Call Band Karo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let state={blocked:0,saved:0,score:0,signals:{unknown:0,otp:0,link:0}};
+const scenarios={
+  call:{label:'Unknown Call',unknown:35,otp:0,link:0,score:35,msg:'Unverified caller claiming to be from your bank',submsg:'Never share personal or financial details over unsolicited calls',hindi:'रुको! बैंक कभी फोन पर जानकारी नहीं मांगता।',level:'MODERATE RISK',levelClass:'badge-med',scoreClass:'score-med',boxClass:'state-warning',saved:15000},
+  otp:{label:'OTP Request',unknown:35,otp:50,link:0,score:85,msg:'Do not share your OTP with anyone',submsg:'Bank officials never ask for OTP over the phone',hindi:'रुको! OTP कभी शेयर मत करो।',level:'HIGH RISK',levelClass:'badge-high',scoreClass:'score-high',boxClass:'state-danger',saved:50000,showOverlay:true},
+  link:{label:'Suspicious Link',unknown:0,otp:0,link:40,score:40,msg:'Phishing link intercepted — do not click',submsg:'This URL may attempt to steal your login credentials',hindi:'रुको! यह लिंक नकली हो सकता है।',level:'ELEVATED RISK',levelClass:'badge-med',scoreClass:'score-med',boxClass:'state-warning',saved:22000}
+};
+
+function now(){const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`}
+
+function addLog(msg,type=''){
+  const list=document.getElementById('log-list');
+  const el=document.createElement('div');
+  el.className='log-entry fade-in';
+  el.innerHTML=`<span class="log-time">${now()}</span><span class="log-msg ${type}">${msg}</span>`;
+  list.prepend(el);
+}
+
+function triggerScenario(type){
+  const s=scenarios[type];
+  state.score=s.score;
+  state.blocked++;
+  state.saved+=s.saved;
+  state.signals={unknown:s.unknown,otp:s.otp,link:s.link};
+  updateStats();
+  updateSignals(s);
+  showAlert(s);
+  addLog(`${s.label} detected · Risk score: ${s.score}`,s.score>=70?'danger':'warning');
+  if(s.showOverlay) setTimeout(()=>showOverlay(s),600);
+}
+
+function updateStats(){
+  document.getElementById('stat-blocked').textContent=state.blocked;
+  document.getElementById('stat-score').textContent=state.score;
+  document.getElementById('stat-saved').textContent=`₹ ${state.saved.toLocaleString('en-IN')}`;
+  const lv=state.score>=70?'High':state.score>=40?'Medium':'Low';
+  document.getElementById('stat-level').textContent=lv;
+}
+
+function updateSignals(s){
+  const set=(id,val)=>{const el=document.getElementById(id);el.textContent=`+${val}`;el.className='signal-badge '+(val>0?'badge-on':'badge-off');};
+  set('sig-unknown',s.unknown);set('sig-otp',s.otp);set('sig-link',s.link);
+  document.getElementById('sig-total').textContent=`${s.score} / 100`;
+}
+
+function showAlert(s){
+  document.getElementById('alert-idle').style.display='none';
+  const active=document.getElementById('alert-active');
+  active.style.display='block';
+  active.classList.add('fade-in');
+  const box=document.getElementById('alert-box');
+  box.className='alert-box '+s.boxClass;
+  document.getElementById('alert-level-badge').textContent=s.level;
+  document.getElementById('alert-level-badge').className='alert-badge '+s.levelClass;
+  document.getElementById('alert-score-display').textContent=s.score;
+  document.getElementById('alert-score-display').className='alert-score-display '+s.scoreClass;
+  document.getElementById('alert-msg').textContent=s.msg;
+  document.getElementById('alert-submsg').textContent=s.submsg;
+  document.getElementById('hindi-box').textContent=s.hindi;
+}
+
+function showOverlay(s){
+  document.getElementById('overlay-msg').textContent=s.msg+'!';
+  document.getElementById('overlay-score').textContent=s.score;
+  document.getElementById('overlay-modal').classList.add('active');
+}
+
+function dismissOverlay(safe){
+  document.getElementById('overlay-modal').classList.remove('active');
+  addLog(safe?'User confirmed awareness of risk':'User initiated call termination',safe?'success':'danger');
+}
+
+function markSafe(){addLog('User acknowledged · Proceeding with caution','warning');}
+function markDanger(){addLog('Threat dismissed · Connection terminated','success');resetSystem();}
+
+function resetSystem(){
+  state={blocked:state.blocked,saved:state.saved,score:0,signals:{unknown:0,otp:0,link:0}};
+  document.getElementById('alert-idle').style.display='block';
+  document.getElementById('alert-active').style.display='none';
+  document.getElementById('alert-box').className='alert-box';
+  document.getElementById('stat-score').textContent='—';
+  document.getElementById('stat-level').textContent='Idle';
+  ['sig-unknown','sig-otp','sig-link'].forEach(id=>{
+    document.getElementById(id).textContent='+0';
+    document.getElementById(id).className='signal-badge badge-off';
+  });
+  document.getElementById('sig-total').textContent='0 / 100';
+  addLog('System reset · All alerts cleared','success');
+}
+</script>
+</body>
+</html>

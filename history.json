@@ -1,0 +1,8 @@
+[
+  { "id": 1, "type": "transaction", "amount": 500,  "time": "10:30", "flagged": false },
+  { "id": 2, "type": "transaction", "amount": 1200, "time": "11:15", "flagged": false },
+  { "id": 3, "type": "call",        "number": "unknown", "duration": 45, "flagged": true },
+  { "id": 4, "type": "transaction", "amount": 300,  "time": "14:00", "flagged": false },
+  { "id": 5, "type": "link",        "url": "suspicious", "flagged": true },
+  { "id": 6, "type": "transaction", "amount": 800,  "time": "09:45", "flagged": false }
+]

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About TRATA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/style.css"/>
+</head>
+<body class="bg-black text-white min-h-screen font-rajdhani">
+  <div class="grid-bg"></div>
+  <div class="scanline"></div>
+
+  <nav class="relative z-20 border-b border-green-900/50 bg-black/80 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+      <span class="font-orbitron text-xl text-green-400 tracking-widest glow-text-green">TRATA</span>
+      <div class="flex items-center gap-1">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/about" class="nav-link active">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="relative z-10 max-w-4xl mx-auto px-6 py-12">
+    <h1 class="font-orbitron text-4xl font-black mb-2">ABOUT <span class="text-green-400">TRATA</span></h1>
+    <p class="font-mono text-gray-500 text-sm mb-12">Threat-Response Adaptive Transaction Authenticator</p>
+
+    <!-- What it does -->
+    <div class="about-block mb-8">
+      <h2 class="font-orbitron text-green-400 text-sm tracking-widest mb-3">WHAT IT DOES</h2>
+      <p class="text-gray-300 leading-relaxed">
+        TRATA is an adaptive cybersecurity framework that protects rural Indian users from voice-based social engineering attacks. It detects fraud scenarios using contextual signals — not call audio — and intervenes at the exact moment a user is most vulnerable, using real-time voice alerts, color-coded warnings, and haptic feedback.
+      </p>
+    </div>
+
+    <!-- Problem -->
+    <div class="about-block mb-8">
+      <h2 class="font-orbitron text-red-400 text-sm tracking-widest mb-3">THE PROBLEM</h2>
+      <p class="text-gray-300 leading-relaxed mb-4">
+        Every 2 minutes, a rural Indian loses money to a fraud call. The attacker pretends to be a bank official, creates urgency, and asks for an OTP. The victim shares it. ₹47,000 gone in 11 seconds.
+      </p>
+      <p class="text-gray-400 leading-relaxed">
+        Existing solutions — bank SMS alerts, fraud detection apps, helplines — are all built for literate, tech-savvy users. They fail completely for rural farmers with low-end phones and no digital awareness.
+      </p>
+    </div>
+
+    <!-- Architecture -->
+    <div class="about-block mb-8">
+      <h2 class="font-orbitron text-blue-400 text-sm tracking-widest mb-4">HOW IT WORKS</h2>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-2 items-center">
+        <div class="arch-step">
+          <div class="arch-num">01</div>
+          <div class="arch-label">Input Signals</div>
+          <div class="arch-desc">Call metadata, OTP entry, link click</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-step">
+          <div class="arch-num">02</div>
+          <div class="arch-label">Risk Engine</div>
+          <div class="arch-desc">Score 0–100 from weighted signals</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-step">
+          <div class="arch-num">03</div>
+          <div class="arch-label">Alert System</div>
+          <div class="arch-desc">Voice + Color + Vibration response</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key features -->
+    <div class="about-block mb-8">
+      <h2 class="font-orbitron text-yellow-400 text-sm tracking-widest mb-4">KEY FEATURES</h2>
+      <div class="grid md:grid-cols-2 gap-3">
+        <div class="feature-item">✅ Voice alerts in Hindi (Web Speech API)</div>
+        <div class="feature-item">✅ Vibration alert for silent phones</div>
+        <div class="feature-item">✅ Adaptive risk scoring per user</div>
+        <div class="feature-item">✅ Bank Verified Session window</div>
+        <div class="feature-item">✅ Trust learning loop (safe contacts)</div>
+        <div class="feature-item">✅ Works offline / low connectivity</div>
+        <div class="feature-item">✅ No call audio required</div>
+        <div class="feature-item">✅ Strict default mode for new users</div>
+      </div>
+    </div>
+
+    <!-- Tech -->
+    <div class="about-block">
+      <h2 class="font-orbitron text-green-400 text-sm tracking-widest mb-3">TECH STACK</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="tech-tag">Flask (Python)</div>
+        <div class="tech-tag">HTML + Tailwind</div>
+        <div class="tech-tag">Web Speech API</div>
+        <div class="tech-tag">Vibration API</div>
+        <div class="tech-tag">Vanilla JS</div>
+        <div class="tech-tag">JSON Storage</div>
+        <div class="tech-tag">Rule Engine</div>
+        <div class="tech-tag">Android Ready</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
